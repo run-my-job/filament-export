@@ -3,14 +3,15 @@ on: ["push"]
 
 jobs:
   laravel-tests:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       matrix:
         operating-system: [ubuntu-latest]
         php-versions: ["8.1"]
 
-    name: P${{ matrix.php-versions }} - L${{ matrix.laravel }} - ${{ matrix.operating-system}}
+    name: P${{ matrix.php-versions }} - L${{ matrix.laravel }} - ${{ 
+      matrix.operating-system}}
 
     steps:
       - uses: actions/checkout@v2
@@ -19,7 +20,8 @@ jobs:
         with:
           php-version: ${{ matrix.php-versions }}
       - name: Install Dependencies
-        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist --ignore-platform-reqs
+        run: composer install -q --no-ansi --no-interaction --no-scripts 
+          --no-progress --prefer-dist --ignore-platform-reqs
 
       - name: Show dir
         run: pwd
